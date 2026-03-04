@@ -1,0 +1,142 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:BobTheBuilder.ViewModels"
+        x:Class="BobTheBuilder.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Bob The Builder"
+        Width="900" Height="700"
+        Background="#1F2937">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <DockPanel>
+        <!-- Header -->
+        <Border DockPanel.Dock="Top" Background="#111827" Padding="15,10">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="15">
+                <Image Source="" Height="30" Width="30" VerticalAlignment="Center"/>
+                <TextBlock Text="Bob The Builder"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           Foreground="#F9FAFB"
+                           VerticalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Main Content -->
+        <Grid Margin="20" RowDefinitions="Auto, Auto, *, Auto">
+
+            <!-- Build Configuration -->
+            <StackPanel Grid.Row="0" Margin="0,0,0,20">
+                <TextBlock Text="Build Type" 
+                           Foreground="#D1D5DB" 
+                           Margin="0,0,0,5"
+                           FontWeight="Medium"/>
+                <ComboBox HorizontalAlignment="Stretch" 
+                          SelectedIndex="0"
+                          Background="#374151"
+                          Foreground="#F9FAFB"
+                          BorderBrush="#4B5563"
+                          CornerRadius="5">
+                    <ComboBoxItem>Item 1</ComboBoxItem>
+                    <ComboBoxItem>Item 2</ComboBoxItem>
+                    <ComboBoxItem>Item 3</ComboBoxItem>
+                    <ComboBoxItem>Item 4</ComboBoxItem>
+                    <ComboBoxItem>Item 5</ComboBoxItem>
+                    <ComboBoxItem>Item 6</ComboBoxItem>
+                </ComboBox>
+
+                <TextBlock Text="Image File" 
+                           Foreground="#D1D5DB" 
+                           Margin="0,15,0,5"
+                           FontWeight="Medium"/>
+                <Grid ColumnDefinitions="*, Auto">
+                    <TextBox Name="TbxFilePath"
+                             Grid.Column="0"
+                             IsReadOnly="True"
+                             Background="#374151"
+                             Foreground="#F9FAFB"
+                             BorderBrush="#4B5563"
+                             CornerRadius="5,0,0,5"
+                             Watermark="No file selected..."/>
+                    <Button Name="BtnSelectFile"
+                            Grid.Column="1"
+                            Content="..."
+                            Click="BtnSelectFile_Click"
+                            Background="#4B5563"
+                            Foreground="White"
+                            CornerRadius="0,5,5,0"
+                            Padding="15,6"/>
+                </Grid>
+            </StackPanel>
+
+            <!-- Status Section -->
+            <Border Grid.Row="1" 
+                    Background="#374151" 
+                    CornerRadius="8" 
+                    Padding="15" 
+                    Margin="0,0,0,20">
+                <Grid ColumnDefinitions="Auto, *" RowDefinitions="Auto, Auto" VerticalAlignment="Center">
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Run Status:" FontWeight="Bold" Foreground="#D1D5DB" Margin="0,0,10,5"/>
+                    <TextBlock Name="TbxStatus" Grid.Row="0" Grid.Column="1" Text="Stopped" Foreground="#F87171" Margin="0,0,0,5"/>
+                   
+                </Grid>
+            </Border>
+
+            <!-- Build Output -->
+            <TextBox Name="TbxBuildOutput"
+                     Grid.Row="2"
+                     AcceptsReturn="True"
+                     TextWrapping="Wrap"
+                     IsReadOnly="True"
+                     Background="#111827"
+                     Foreground="#A0AEC0"
+                     BorderBrush="#4B5563"
+                     CornerRadius="5"
+                     Padding="10"
+                     Watermark="Build output will appear here...">
+                <TextBox.Styles>
+                    <Style Selector="TextBox:pointerover /template/ Border#PART_BorderElement">
+                        <Setter Property="Background" Value="#111827"/>
+                        <Setter Property="BorderBrush" Value="#4B5563"/>
+                    </Style>
+                    <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+                        <Setter Property="Background" Value="#111827"/>
+                        <Setter Property="BorderBrush" Value="#4B5563"/>
+                    </Style>
+                </TextBox.Styles>
+            </TextBox>
+
+            <!-- Action Bar (USB Status and Build Button) -->
+            <Grid Grid.Row="3" ColumnDefinitions="*, Auto" Margin="0,20,0,0">
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left">
+                    <TextBlock Text="USB Status:" 
+                               Foreground="#D1D5DB" 
+                               FontWeight="Bold" 
+                               VerticalAlignment="Center"
+                               Margin="0,0,10,0"/>
+                    <TextBlock Name="TblUsbStatus" 
+                               Text="Disconnected" 
+                               Foreground="#F87171" 
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+                <Button Name="BtnBuild" 
+                        Click="BtnBuild_Click"
+                        Grid.Column="1"
+                        HorizontalAlignment="Right"
+                        Background="#10B981"
+                        Foreground="White"
+                        CornerRadius="8"
+                        Padding="30,12"
+                        FontWeight="Bold">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="▶" VerticalAlignment="Center" FontSize="12"/>
+                        <TextBlock Text="Build" VerticalAlignment="Center" FontWeight="Bold"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </Grid>
+    </DockPanel>
+</Window>

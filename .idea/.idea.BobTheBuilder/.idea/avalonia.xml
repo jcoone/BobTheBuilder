@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AvaloniaProject">
+    <option name="projectPerEditor">
+      <map>
+        <entry key="BobTheBuilder/App.axaml" value="BobTheBuilder/BobTheBuilder.csproj" />
+        <entry key="BobTheBuilder/Views/MainWindow.axaml" value="BobTheBuilder/BobTheBuilder.csproj" />
+      </map>
+    </option>
+  </component>
+</project>
